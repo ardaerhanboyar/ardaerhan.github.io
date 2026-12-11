@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bitki-Su İlişkileri, Sulama Teknolojileri ve Ekosistem Yönetimi</title>
+    <style>
+        /* ==========================================================================
+           1. TEMEL TASARIM DEĞİŞKENLERİ VE SIFIRLAMA (HARİCİ KÜTÜPHANESİZ SAF CSS)
+           ========================================================================== */
+        :root {
+            --bg-dark: #070d19;
+            --bg-card: rgba(15, 23, 42, 0.88);
+            --bg-card-solid: #0f172a;
+            --bg-input: #1e293b;
+            --border-color: rgba(56, 189, 248, 0.22);
+            --border-subtle: rgba(148, 163, 184, 0.18);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.35);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.3);
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --purple: #a855f7;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top right, #0c2442 0%, #070d19 55%, #041f1a 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* ==========================================================================
+           2. YERLEŞİM VE ÜST ÇUBUK (HEADER & NAVİGASYON)
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 16px;
+        }
+
+        .top-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px var(--primary-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #7dd3fc, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-title p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Ana Modül Sekmeleri */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 12px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(16, 185, 129, 0.25));
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modül Görünürlüğü */
+        .module-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .module-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           3. KARTLAR, IZGARA VE BUTON BİLEŞENLERİ
+           ========================================================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-equal-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-equal-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .btn {
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 11px 16px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #fff;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+        .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+        .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0f172a; }
+        .btn-rose { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+        .btn-slate { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; }
+        .btn-slate.selected { background: #059669; border-color: #34d399; color: #fff; }
+
+        /* Range Slider Stili */
+        .control-group {
+            margin-bottom: 14px;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 6px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* ==========================================================================
+           4. MODÜL 1: FİZYOLOJİ VE SULAMA SİMÜLASYONU CANVAS ALANI
+           ========================================================================== */
+        .canvas-box {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid #334155;
+            background: #060b14;
+            cursor: crosshair;
+        }
+
+        #simCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .badge-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .pill {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .pill-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .pill-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .pill-rose { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid #f43f5e; animation: pulse 1.4s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+
+        .stat-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-box .label { font-size: 0.72rem; color: var(--text-muted); }
+        .stat-box .val { font-size: 0.98rem; font-weight: 800; margin-top: 2px; }
+
+        .science-note {
+            background: rgba(14, 165, 233, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            margin-top: 12px;
+        }
+
+        /* ==========================================================================
+           5. MODÜL 2: SU KORUYUCUSU STRATEJİ OYUNU
+           ========================================================================== */
+        .hud-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .hud-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #334155;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
+
+        .scenario-header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .scenario-header { flex-direction: column; text-align: center; }
+        }
+
+        .scenario-emoji {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #273549;
+            border-color: var(--primary);
+        }
+
+        .option-btn:disabled { cursor: default; }
+        .option-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; }
+        .option-btn.wrong { background: rgba(244, 63, 94, 0.25); border-color: #f43f5e; }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .feedback-panel {
+            margin-top: 14px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .feedback-panel.show { display: block; animation: fadeIn 0.25s ease; }
+        .feedback-panel.success { background: rgba(6, 78, 59, 0.85); border: 1px solid #10b981; }
+        .feedback-panel.error { background: rgba(136, 19, 55, 0.85); border: 1px solid #f43f5e; }
+
+        /* ==========================================================================
+           6. MODÜL 3: ARITMA TESİSİ & İÇ MEKAN BİTKİ DOKTORU SVG DİYAGRAMLARI
+           ========================================================================== */
+        .svg-diagram-box {
+            width: 100%;
+            background: #08101e;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+        }
+
+        .plant-diag-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            color: var(--text-main);
+        }
+
+        .plant-diag-card:hover, .plant-diag-card.active {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.14);
+        }
+
+        /* ==========================================================================
+           7. MODÜL 4: RAPOR VERİLERİ, ZİHİN HARİTASI VE MEVZUAT TABLOLARI
+           ========================================================================== */
+        .mindmap-tree ul {
+            padding-left: 20px;
+            border-left: 2px solid #334155;
+            margin-top: 6px;
+        }
+
+        .mindmap-tree li {
+            list-style: none;
+            margin: 8px 0;
+            position: relative;
+        }
+
+        .mindmap-tree li::before {
+            content: "";
+            position: absolute;
+            left: -20px;
+            top: 12px;
+            width: 14px;
+            height: 2px;
+            background: #334155;
+        }
+
+        .node-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .node-root { background: #1d4ed8; color: #fff; font-size: 0.95rem; }
+        .node-branch { background: #0f766e; color: #ccfbf1; }
+        .node-leaf { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; font-weight: 400; }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin-top: 10px;
+        }
+
+        table.data-table th, table.data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        table.data-table th {
+            background: #1e293b;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        table.data-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .formula-box {
+            background: #08101e;
+            border: 1px solid #38bdf8;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            text-align: center;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.05rem;
+            color: #7dd3fc;
+            margin: 12px 0;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ÜST BAŞLIK VE GİZLİLİK GÜVENCESİ -->
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div class="brand-title">
+                <h1>Bitki-Su İlişkileri & Akıllı Sulama Platformu</h1>
+                <p>Hidrolojik Çevrim, Bitki Fizyolojisi, Sulama Teknolojileri ve Arıtma Sistemleri</p>
+            </div>
+        </div>
+        <div class="privacy-badge" title="Hiçbir harici sunucuya bağlanmaz, kamera veya kişisel veri talep etmez.">
+            🔒 %100 Çevrimdışı &amp; Harici Kütüphanesiz (Veri Toplanmaz)
+        </div>
+    </header>
+
+    <!-- ANA MODÜL SEKMELERİ -->
+    <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('simModule', this)">
+            💧 1. Fizyoloji &amp; Sulama Simülasyonu
+        </button>
+        <button class="tab-btn" onclick="switchTab('gameModule', this)">
+            🎮 2. Su Koruyucusu Oyunu (10 Görev)
+        </button>
+        <button class="tab-btn" onclick="switchTab('labModule', this)">
+            🏭 3. Arıtma Tesisi &amp; Bitki Doktoru
+        </button>
+        <button class="tab-btn" onclick="switchTab('reportModule', this)">
+            📊 4. Zihin Haritası, Verim Modeli &amp; Mevzuat
+        </button>
+    </nav>
+
+    <!-- ==========================================================================
+         MODÜL 1: İNTERAKTİF BİTKİ-SU FİZYOLOJİSİ VE SULAMA SİMÜLASYONU
+         ========================================================================== -->
+    <section id="simModule" class="module-section active">
+        <div class="grid-2">
+            <!-- Sol Panel: Bilimsel Canvas Simülasyonu -->
+            <div class="card">
+                <div class="badge-bar">
+                    <span id="simModePill" class="pill pill-emerald">💧 Mod: Damla Sulama (%30-%80 Tasarruf)</span>
+                    <span id="cavitationPill" class="pill pill-rose hidden">⚠️ UYARI: Ksilemde Kavitasyon (Hava Kabarcığı)!</span>
+                </div>
+
+                <div class="canvas-box" id="canvasContainer">
+                    <canvas id="simCanvas"></canvas>
+                </div>
+
+                <!-- Alt Canlı Fizyolojik Göstergeler -->
+                <div class="grid-4" style="margin-top: 12px;">
+                    <div class="stat-box">
+                        <div class="label">Toprak Nemi</div>
+                        <div class="val" id="statMoisture" style="color: #38bdf8;">55%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Ksilem Akışı</div>
+                        <div class="val" id="statXylem" style="color: #2dd4bf;">Aktif İletim</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Terleme (ET)</div>
+                        <div class="val" id="statTrans" style="color: #fbbf24;">Dengeli</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Su Tasarrufu</div>
+                        <div class="val" id="statEff" style="color: #34d399;">%85 (Yüksek)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel: İnteraktif Kontroller ve Türkiye Çiftçi Karşılaştırması -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h2 style="font-size: 1.05rem; margin-bottom: 10px; color: #7dd3fc;">🎛️ Sulama Yöntemi ve Çevresel Parametreler</h2>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+                        İpucu: Simülasyon ekranına tıklayarak veya dokunarak damlatıcı konumunu kök bölgesine yönlendirebilirsiniz.
+                    </p>
+
+                    <div class="grid-3" style="margin-bottom: 16px;">
+                        <button id="btnDrip" class="btn btn-slate selected" onclick="setSimMode('drip')">💧 Damla Sulama</button>
+                        <button id="btnSprinkler" class="btn btn-slate" onclick="setSimMode('sprinkler')">🌧️ Yağmurlama</button>
+                        <button id="btnFlood" class="btn btn-slate" onclick="setSimMode('flood')">🌊 Salma Sulama</button>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <button id="btnOff" class="btn btn-slate" style="width: 100%;" onclick="setSimMode('off')">🛑 Sulamayı Durdur (Kuraklık Testi)</button>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>🌡️ Ortam Sıcaklığı (İklim Değişikliği Etkisi)</span>
+                            <span id="tempDisplay" style="color: #fbbf24;">26 °C</span>
+                        </div>
+                        <input type="range" id="tempSlider" min="10" max="45" value="26" oninput="updateEnvSliders()">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>🧪 Su Tuzluluğu / Kireç (EC - Benoit Standart)</span>
+                            <span id="ecDisplay" style="color: #34d399;">0.5 mS/cm (İdeal)</span>
+                        </div>
+                        <input type="range" id="ecSlider" min="0.2" max="3.5" step="0.1" value="0.5" oninput="updateEnvSliders()">
+                    </div>
+                </div>
+
+                <!-- Canlı Bilimsel Gözlem Kutusu -->
+                <div class="science-note" id="simScienceLog">
+                    <strong>Bilimsel Gözlem:</strong> Toprak-Bitki-Atmosfer devamlılığında su, kök osmozu ile alınıp ksilem iletim demetleriyle yapraklara taşınır ve stomalar üzerinden terleme (transpirasyon) ile bitkiyi serinletir.
+                </div>
+
+                <!-- Rapor Verisi: Türkiye Sulama Dağılımı Özeti -->
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #334155; font-size: 0.78rem;">
+                    <div style="font-weight: 700; color: #cbd5e1; margin-bottom: 6px;">📈 Türkiye Sulama Sistemleri Dağılımı (Rapor Verisi):</div>
+                    <div style="color: #94a3b8; margin-bottom: 4px;">• <strong>Genel Türkiye (TEMA):</strong> Salma %75-82 | Yağmurlama %17-20 | Damla %1-5</div>
+                    <div style="color: #6ee7b7;">• <strong>Genç Çiftçiler (İmeceMobil):</strong> Damla %46,3 | Yağmurlama %29,2 | Salma %24,4</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         MODÜL 2: SU KORUYUCUSU STRATEJİ VE KARAR OYUNU
+         ========================================================================== -->
+    <section id="gameModule" class="module-section">
+        <!-- Giriş Ekranı -->
+        <div id="gameStartView" class="card" style="text-align: center; padding: 32px 20px;">
+            <div style="font-size: 48px; margin-bottom: 10px;">🌍💧</div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Su Koruyucusu: Akıllı Tarım ve Ekosistem Görevi</h2>
+            <p style="max-width: 680px; margin: 0 auto 20px; color: #cbd5e1; font-size: 0.92rem;">
+                Türkiye topraklarının <strong>%80'i çölleşme riski</strong> altında ve kullanılabilir 112 milyar m³ suyun <strong>%44'ü (44 milyar m³)</strong> tüketiliyor.
+                Rapordaki bilimsel verilere dayalı 10 kritik senaryoda doğru kararları vererek su rezervini ve ekosistemi koruyun!
+            </p>
+            <button class="btn btn-primary" style="font-size: 1rem; padding: 14px 28px;" onclick="startGame()">
+                ▶ Görevi Başlat (10 Bilimsel Senaryo)
+            </button>
+        </div>
+
+        <!-- Aktif Oyun Ekranı -->
+        <div id="gameActiveView" class="hidden">
+            <div class="hud-bar">
+                <div class="stat-box">
+                    <div class="label">💧 Su Rezervi: <strong id="hudWaterText" style="color: #38bdf8;">80%</strong></div>
+                    <div class="progress-track"><div id="hudWaterBar" class="progress-fill" style="width: 80%; background: #38bdf8;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">🌿 Ekosistem: <strong id="hudEcoText" style="color: #10b981;">80%</strong></div>
+                    <div class="progress-track"><div id="hudEcoBar" class="progress-fill" style="width: 80%; background: #10b981;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">📋 Senaryo</div>
+                    <div class="val" id="hudStep">1 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">🏆 Bilim Puanı</div>
+                    <div class="val" id="hudScore" style="color: #fbbf24;">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span id="gameCategoryPill" class="pill pill-emerald">Kategori</span>
+
+                <div class="scenario-header">
+                    <div class="scenario-emoji" id="gameEmoji">💧</div>
+                    <div>
+                        <h3 id="gameTitle" style="font-size: 1.15rem; margin-bottom: 6px; color: #fff;">Senaryo Başlığı</h3>
+                        <p id="gameDesc" style="font-size: 0.9rem; color: #cbd5e1;">Senaryo açıklaması...</p>
+                    </div>
+                </div>
+
+                <div class="options-grid" id="gameOptions"></div>
+
+                <div class="feedback-panel" id="gameFeedback">
+                    <h4 id="fbTitle" style="font-size: 1rem; margin-bottom: 4px;">Sonuç</h4>
+                    <p id="fbDesc" style="font-size: 0.86rem; margin-bottom: 12px;"></p>
+                    <button class="btn btn-primary" id="gameNextBtn" onclick="nextQuestion()">Sonraki Senaryo ➔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oyun Sonu Ekranı -->
+        <div id="gameEndView" class="card hidden" style="text-align: center; padding: 32px 20px;">
+            <div id="endEmoji" style="font-size: 54px; margin-bottom: 10px;">🏆</div>
+            <h2 id="endTitle" style="font-size: 1.5rem; margin-bottom: 8px;">Simülasyon Tamamlandı!</h2>
+            <p id="endSummary" style="max-width: 600px; margin: 0 auto 20px; color: #cbd5e1; font-size: 0.92rem;"></p>
+
+            <div class="grid-3" style="max-width: 540px; margin: 0 auto 24px;">
+                <div class="stat-box">
+                    <div class="label">Toplam Puan</div>
+                    <div class="val" id="finalScore" style="color: #fbbf24; font-size: 1.4rem;">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Kalan Su Rezervi</div>
+                    <div class="val" id="finalWater" style="color: #38bdf8; font-size: 1.4rem;">0%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Ekosistem Sağlığı</div>
+                    <div class="val" id="finalEco" style="color: #10b981; font-size: 1.4rem;">0%</div>
+                </div>
+            </div>
+
+            <button class="btn btn-emerald" style="font-size: 0.95rem; padding: 12px 24px;" onclick="startGame()">
+                🔄 Görevi Tekrar Oyna
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         MODÜL 3: ATIKSU ARITMA TESİSİ & İÇ MEKAN BİTKİ DOKTORU (SVG & LABORATUVAR)
+         ========================================================================== -->
+    <section id="labModule" class="module-section">
+        <!-- Bölüm A: İnteraktif Atıksu Arıtma Tesisi Şeması (Ek Görsel 1'den Uyarlanmıştır) -->
+        <div class="card" style="margin-bottom: 16px;">
+            <h2 style="font-size: 1.1rem; color: #7dd3fc; margin-bottom: 6px;">🏭 İnteraktif Atıksu Arıtma Tesisi Akış Simülatörü</h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
+                Rapordaki 3 aşamalı arıtma sürecini (Fiziksel ➔ Kimyasal ➔ Biyolojik) incelemek için aşağıdaki aşama butonlarına tıklayın:
+            </p>
+
+            <!-- Saf SVG ile Çizilmiş Teknik Arıtma Diyagramı -->
+            <div class="svg-diagram-box">
+                <svg viewBox="0 0 880 190" style="width: 100%; min-width: 650px; height: auto; display: block;">
+                    <!-- Bağlantı Boruları -->
+                    <line x1="95" y1="95" x2="150" y2="95" stroke="#475569" stroke-width="8" />
+                    <line x1="290" y1="95" x2="345" y2="95" stroke="#475569" stroke-width="8" />
+                    <line x1="485" y1="95" x2="540" y2="95" stroke="#475569" stroke-width="8" />
+                    <line x1="680" y1="95" x2="735" y2="95" stroke="#38bdf8" stroke-width="8" />
+
+                    <!-- Giriş: Ham Atıksu -->
+                    <rect x="10" y="55" width="85" height="80" rx="12" fill="#451a03" stroke="#d97706" stroke-width="2" />
+                    <text x="52" y="90" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">GİRİŞ</text>
+                    <text x="52" y="108" fill="#fde68a" font-size="10" text-anchor="middle">Ham Atıksu</text>
+
+                    <!-- 1. Fiziksel Arıtma -->
+                    <g id="svgStage1" style="cursor: pointer;" onclick="selectTreatmentStage(1)">
+                        <rect x="150" y="40" width="140" height="110" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+                        <text x="220" y="70" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">1. FİZİKSEL ARITMA</text>
+                        <text x="220" y="92" fill="#e2e8f0" font-size="10" text-anchor="middle">Izgara, Elek &amp; Kum Tutucu</text>
+                        <text x="220" y="110" fill="#94a3b8" font-size="10" text-anchor="middle">Yüzdürme ve Çöktürme</text>
+                        <text x="220" y="132" fill="#7dd3fc" font-size="9" text-anchor="middle">[Kaba Katılar Ayrılır]</text>
+                    </g>
+
+                    <!-- 2. Kimyasal Arıtma -->
+                    <g id="svgStage2" style="cursor: pointer;" onclick="selectTreatmentStage(2)">
+                        <rect x="345" y="40" width="140" height="110" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                        <text x="415" y="70" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">2. KİMYASAL ARITMA</text>
+                        <text x="415" y="92" fill="#e2e8f0" font-size="10" text-anchor="middle">Nötralizasyon</text>
+                        <text x="415" y="110" fill="#94a3b8" font-size="10" text-anchor="middle">Koagülasyon &amp; Flokülasyon</text>
+                        <text x="415" y="132" fill="#d8b4fe" font-size="9" text-anchor="middle">[Yumaklaştırma &amp; Çamur]</text>
+                    </g>
+
+                    <!-- 3. Biyolojik Arıtma -->
+                    <g id="svgStage3" style="cursor: pointer;" onclick="selectTreatmentStage(3)">
+                        <rect x="540" y="40" width="140" height="110" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                        <text x="610" y="70" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">3. BİYOLOJİK ARITMA</text>
+                        <text x="610" y="92" fill="#e2e8f0" font-size="10" text-anchor="middle">Aktif Çamur &amp; Biyofilm</text>
+                        <text x="610" y="110" fill="#94a3b8" font-size="10" text-anchor="middle">Bakteriyel Ayrıştırma</text>
+                        <text x="610" y="132" fill="#6ee7b7" font-size="9" text-anchor="middle">[pH, Sıcaklık, O₂ Kontrolü]</text>
+                    </g>
+
+                    <!-- Çıkış: Temiz Su Deşarjı / Yeniden Kullanım -->
+                    <rect x="735" y="55" width="135" height="80" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+                    <text x="802" y="88" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">TEMİZ ÇIKIŞ SUYU</text>
+                    <text x="802" y="106" fill="#a7f3d0" font-size="10" text-anchor="middle">Deşarj / Tarımsal</text>
+                    <text x="802" y="120" fill="#a7f3d0" font-size="10" text-anchor="middle">Yeniden Kullanım</text>
+                </svg>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <button class="btn btn-primary" onclick="selectTreatmentStage(1)">1. Fiziksel Arıtma Detayı</button>
+                <button class="btn btn-slate" onclick="selectTreatmentStage(2)">2. Kimyasal Arıtma Detayı</button>
+                <button class="btn btn-slate" onclick="selectTreatmentStage(3)">3. Biyolojik Arıtma Detayı</button>
+            </div>
+
+            <div class="science-note" id="treatmentDetailBox">
+                <strong>1. Fiziksel Arıtma:</strong> Suda çözünmeyen kaba maddelerin ve askıdaki katıların mekanik ızgaralar, elekler, kum tutucular, yüzdürme ve ön çöktürme havuzlarıyla sudan ayrıldığı ilk aşamadır.
+            </div>
+        </div>
+
+        <!-- Bölüm B: İç Mekan Bitkileri Su Kalitesi Teşhis Laboratuvarı (Ek Görsel 2'den Uyarlanmıştır) -->
+        <div class="card">
+            <h2 style="font-size: 1.1rem; color: #6ee7b7; margin-bottom: 6px;">🪴 İç Mekan Bitkileri Su Kalitesi Teşhis Laboratuvarı</h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">
+                Hassas türlerde (<em>Calathea, Maranta, Dracaena, Orkide, Kurdele Çiçeği, Venüs Kapanı</em>) görülen belirtiyi seçerek bilimsel nedenini ve çözümünü görüntüleyin:
+            </p>
+
+            <div class="grid-equal-2">
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="plant-diag-card active" onclick="diagnosePlant(0, this)">
+                        <strong>🍂 1. Yaprak uçlarında kahverengi, kuru, keskin sınırlı yanıklar</strong>
+                        <div style="font-size: 0.76rem; color: #94a3b8;">Özellikle Calathea, Dracaena ve Kurdele Çiçeği uçlarında görülür.</div>
+                    </button>
+                    <button class="plant-diag-card" onclick="diagnosePlant(1, this)">
+                        <strong>🧂 2. Toprak yüzeyinde ve saksı kenarında beyaz kabuk oluşumu</strong>
+                        <div style="font-size: 0.76rem; color: #94a3b8;">Saksı toprağının üstünde sert ve beyaz mineral birikintisi.</div>
+                    </button>
+                    <button class="plant-diag-card" onclick="diagnosePlant(2, this)">
+                        <strong>🍃 3. Yeni yapraklarda soluk sararma, damarların yeşil kalması (Kloroz)</strong>
+                        <div style="font-size: 0.76rem; color: #94a3b8;">Genç sürgünlerde klorofil eksikliği belirtisi.</div>
+                    </button>
+                    <button class="plant-diag-card" onclick="diagnosePlant(3, this)">
+                        <strong>🥀 4. Sulamadan hemen sonra genel kararma ve hızlı yaprak dökümü</strong>
+                        <div style="font-size: 0.76rem; color: #94a3b8;">Ani doku çöküşü ve yaprak kaybı.</div>
+                    </button>
+                </div>
+
+                <div style="background: #08101e; border: 1px solid #334155; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span class="pill pill-amber" id="diagCauseBadge">Kimyasal Neden: Florür veya Klor Birikimi</span>
+                        <h3 id="diagHeading" style="font-size: 1.05rem; margin: 12px 0 8px; color: #fff;">Teşhis: Şebeke Suyu Klor / Florür Toksisitesi</h3>
+                        <p id="diagSolution" style="font-size: 0.86rem; color: #cbd5e1; margin-bottom: 12px;">
+                            <strong>Uygulanacak İlk Çözüm:</strong> Suyu geniş ağızlı açık bir kapta 24 saat dinlendirerek klorun buharlaşmasını sağlayın veya yağmur/filtre suyuna geçin.
+                        </p>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 10px; border-radius: 10px; font-size: 0.78rem; color: #fde68a;">
+                        <strong>⚠️ Kritik Not:</strong> Şebeke suyunda dezenfektan olarak <strong>Kloramin</strong> kullanılıyorsa suyu dinlendirmek maddeyi uçurmaz; aktif karbon filtre veya C vitamini ilavesi gerekir. <strong>Etçil bitkiler</strong> (Venüs Kapanı, Sarracenia) yalnızca saf su veya yağmur suyu ile sulanmalıdır.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         MODÜL 4: ZİHİN HARİTASI, MATEMATİKSEL VERİM MODELİ VE MEVZUAT
+         ========================================================================== -->
+    <section id="reportModule" class="module-section">
+        <div class="grid-equal-2" style="margin-bottom: 16px;">
+            <!-- Sol: İnteraktif Zihin Haritası (Ek Görsel 4'ten Tam Aktarım) -->
+            <div class="card">
+                <h2 style="font-size: 1.08rem; color: #7dd3fc; margin-bottom: 10px;">🧠 Bitki Su İlişkileri ve Su Yönetimi Zihin Haritası</h2>
+                <div class="mindmap-tree">
+                    <span class="node-pill node-root">Bitki Su İlişkileri ve Su Yönetimi</span>
+                    <ul>
+                        <li>
+                            <span class="node-pill node-branch">1. Su Çevrimi ve Su Kaynakları</span>
+                            <ul>
+                                <li><span class="node-pill node-leaf">Sıvı Yağışlar: Yağmur ve çiğ | Katı Yağışlar: Kar, dolu ve kırağı</span></li>
+                                <li><span class="node-pill node-leaf">Yerüstü: Akarsu, nehir, göl (32 tarım, 7 içme, 5 sanayi milyar m³)</span></li>
+                                <li><span class="node-pill node-leaf">Yeraltı Suları: İnfiltrasyon ile beslenen kaynaklar ve kuyular</span></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="node-pill node-branch">2. Bitki Su İlişkileri &amp; Kayıp Yolları</span>
+                            <ul>
+                                <li><span class="node-pill node-leaf">Terleme (Transpirasyon): Stomalarla su buharı salınımı ve serinleme</span></li>
+                                <li><span class="node-pill node-leaf">Gutasyon (Damlama): Kök basıncıyla yaprak uçlarından sıvı atımı</span></li>
+                                <li><span class="node-pill node-leaf">Eksüdasyon &amp; Sekresyon: Yaralanma ile su çıkışı ve salgı atımı</span></li>
+                                <li><span class="node-pill node-leaf">Hidrofitler: Emergent (Typha), Yüzen (Lemna), Submers (Elodea)</span></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="node-pill node-branch">3. Sulama Sistemleri &amp; Özel Tarım</span>
+                            <ul>
+                                <li><span class="node-pill node-leaf">Yüzey: Salma ve Karık sulama (Tuzlanma ve çoraklaşma riski)</span></li>
+                                <li><span class="node-pill node-leaf">Basınçlı: Yağmurlama ve Damla sulama (%30-%80 su tasarrufu)</span></li>
+                                <li><span class="node-pill node-leaf">Çeltik (Oryza sativa): Anoksiye dayanıklı, 5-50 cm su tavası</span></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="node-pill node-branch">4. Çevre Kirliliği ve İklim Değişikliği</span>
+                            <ul>
+                                <li><span class="node-pill node-leaf">Sera Gazları (CO₂, CH₄, N₂O) &amp; Asit Yağmurları (SO₂, NOₓ)</span></li>
+                                <li><span class="node-pill node-leaf">Ozon: Troposferik (%10 sera gazı) vs Stratosferik (%90 UV kalkanı)</span></li>
+                                <li><span class="node-pill node-leaf">Toprak Kirliliği: Organik (pestisit) ve İnorganik (ağır metal, gübre)</span></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sağ: Tarımsal Verim Tahmin Matematiksel Model Hesaplayıcı -->
+            <div class="card">
+                <h2 style="font-size: 1.08rem; color: #6ee7b7; margin-bottom: 6px;">📐 Tarımsal Verim Tahmin Matematiksel Modeli</h2>
+                <p style="font-size: 0.82rem; color: var(--text-muted);">
+                    Raporda yer alan bitki su tüketimi (ET) ve ürün verimi ilişki formülünü canlı hesaplayın:
+                </p>
+
+                <div class="formula-box">
+                    Ya / Ym = (1 - be) + be × (ETs / ETm)
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Mevsimlik Gerçekleşen Su Tüketimi (ETs / ETm Oranı)</span>
+                        <span id="etRatioDisplay" style="color: #38bdf8;">%85</span>
+                    </div>
+                    <input type="range" id="etRatioSlider" min="30" max="100" value="85" oninput="calculateYieldModel()">
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Bitki Su Tüketimi-Verim Katsayısı (be)</span>
+                        <span id="beDisplay" style="color: #fbbf24;">1.15 (Hassas Ürün)</span>
+                    </div>
+                    <input type="range" id="beSlider" min="0.7" max="1.4" step="0.05" value="1.15" oninput="calculateYieldModel()">
+                </div>
+
+                <div class="grid-equal-2" style="margin-top: 14px;">
+                    <div class="stat-box">
+                        <div class="label">Gerçekleşen Verim Oranı (Ya / Ym)</div>
+                        <div class="val" id="yieldRatioResult" style="color: #34d399; font-size: 1.3rem;">%82.8</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Su Stresi Kaynaklı Verim Kaybı</div>
+                        <div class="val" id="yieldLossResult" style="color: #fda4af; font-size: 1.3rem;">%17.2</div>
+                    </div>
+                </div>
+
+                <div class="science-note" style="margin-top: 14px;">
+                    <strong>Benoit (1992) Topraksız Tarım Standartları:</strong> 10 dekarlık serada günlük 90-120 m³ su gerekir. Ham su limitleri: <strong>pH 5,0-7,0</strong>, <strong>EC &le; 0,5 mS/cm</strong>, Na⁺ &le; 11,5 ppm, Cl⁻ &le; 35,5 ppm, Ca⁺² &le; 80,2 ppm.
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Bölüm: Türkiye Su ve Çevre Mevzuatı & Kurumsal Yapılanma Tablosu -->
+        <div class="card">
+            <h2 style="font-size: 1.08rem; color: #fcd34d; margin-bottom: 6px;">⚖️ Türkiye Su Yönetimi Kurumsal Yapısı ve Yürürlükteki Mevzuat</h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+                <strong>Kurumsal Yapı:</strong> Karar Mekanizması (Bakanlıklar) ➔ Yönetim ve Geliştirme (DSİ Genel Müdürlüğü, Su Yönetimi Gn. Md., İller Bankası) ➔ Kullanıcılar (Çiftçiler ve Su Kullanıcı Birlikleri).
+            </p>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Yönetmelik / Tebliğ Adı</th>
+                            <th>Resmi Gazete Tarihi / Sayısı</th>
+                            <th>Temel Düzenleme ve Koruma Alanı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tarım Kaynaklı Nitrat Kirliliği Yönetmeliği</strong></td>
+                            <td>18.02.2004 / Sayı: 25377</td>
+                            <td>Tarımsal gübre kaynaklı nitrat kirliliğinin önlenmesi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tehlikeli Maddelerin Su Kirliliği Kontrolü Yön.</strong></td>
+                            <td>26.11.2005 / Sayı: 25997</td>
+                            <td>Tehlikeli atık emisyonlarının su ortamına deşarj kontrolü</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kentsel Atıksu Arıtımı Yönetmeliği</strong></td>
+                            <td>08.01.2006 / Sayı: 26047</td>
+                            <td>Kentsel atıksuların arıtılması ve deşarj standartları</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hassas ve Az Hassas Su Alanları Tebliği</strong></td>
+                            <td>27.06.2009 / Sayı: 27271</td>
+                            <td>Atıksu arıtımında ötrofikasyona hassas havzaların korunması</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Su Havzalarının Korunması ve Yönetim Planları Yön.</strong></td>
+                            <td>17.10.2012 / Sayı: 28444</td>
+                            <td>Havza bazlı bütüncül su yönetim planlaması ve arazi toplulaştırma</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DSİ Yeraltı Suyu Ölçüm Sistemleri Yönetmeliği</strong></td>
+                            <td>12.10.2013 / Sayı: 28793</td>
+                            <td>Yeraltı kuyularının sayaç ve ölçüm altyapısıyla kontrolü</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sulak Alanların Korunması Yönetmeliği</strong></td>
+                            <td>04.04.2014 / Sayı: 28962</td>
+                            <td>Sulak alan ekosistemlerinin ve biyoçeşitliliğin korunması</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yüzeysel Su Kalitesi Yönetimi Yönetmeliği</strong></td>
+                            <td>15.04.2015 / Sayı: 29327</td>
+                            <td>Yüzey sularının kalite sınıfları ve izleme esasları</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    /* ==========================================================================
+       1. SEKME GEÇİŞ YÖNETİMİ
+       ========================================================================== */
+    function switchTab(sectionId, btnEl) {
+        document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(sectionId).classList.add('active');
+        btnEl.classList.add('active');
+
+        if (sectionId === 'simModule') {
+            resizeSimCanvas();
+        }
+    }
+
+    /* ==========================================================================
+       2. MODÜL 1: BİTKİ-SU FİZYOLOJİSİ VE SULAMA CANVAS SİMÜLASYONU
+       ========================================================================== */
+    const simState = {
+        mode: 'drip',         // 'drip', 'sprinkler', 'flood', 'off'
+        soilMoisture: 55,     // %0 - %100
+        temperature: 26,      // °C
+        ecLevel: 0.5,         // mS/cm
+        plantHealth: 95,      // %0 - %100
+        cavitation: false,
+        salinization: false,
+        nozzleX: 0.5          // Kullanıcının tıkladığı/dokunduğu yatay oran
+    };
+
+    const simCanvas = document.getElementById('simCanvas');
+    const simCtx = simCanvas.getContext('2d');
+    const canvasContainer = document.getElementById('canvasContainer');
+
+    let droplets = [];
+    let xylemMolecules = [];
+    let vaporClouds = [];
+    let airBubbles = [];
+
+    function resizeSimCanvas() {
+        if (!canvasContainer) return;
+        simCanvas.width = canvasContainer.clientWidth || 640;
+        simCanvas.height = canvasContainer.clientHeight || 400;
+    }
+    window.addEventListener('resize', resizeSimCanvas);
+
+    // Canvas üzerinde tıklama/dokunma ile damlatıcı yönlendirme
+    function handleCanvasPointer(e) {
+        const rect = simCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const ratio = (clientX - rect.left) / rect.width;
+        simState.nozzleX = Math.max(0.15, Math.min(0.85, ratio));
+    }
+    simCanvas.addEventListener('click', handleCanvasPointer);
+    simCanvas.addEventListener('touchstart', handleCanvasPointer, { passive: true });
+
+    function initSimParticles() {
+        xylemMolecules = [];
+        for (let i = 0; i < 28; i++) {
+            xylemMolecules.push({
+                progress: Math.random(),
+                offset: (Math.random() - 0.5) * 8,
+                speed: 0.003 + Math.random() * 0.0025
+            });
+        }
+        airBubbles = [];
+        for (let i = 0; i < 9; i++) {
+            airBubbles.push({
+                progress: 0.1 + Math.random() * 0.8,
+                offset: (Math.random() - 0.5) * 6,
+                r: 3 + Math.random() * 2.5
+            });
+        }
+    }
+
+    function setSimMode(mode) {
+        simState.mode = mode;
+        const ids = ['btnDrip', 'btnSprinkler', 'btnFlood', 'btnOff'];
+        ids.forEach(id => document.getElementById(id).classList.remove('selected'));
+
+        const pill = document.getElementById('simModePill');
+        if (mode === 'drip') {
+            document.getElementById('btnDrip').classList.add('selected');
+            pill.className = 'pill pill-emerald';
+            pill.textContent = '💧 Mod: Damla Sulama (%30-%80 Tasarruf)';
+        } else if (mode === 'sprinkler') {
+            document.getElementById('btnSprinkler').classList.add('selected');
+            pill.className = 'pill pill-amber';
+            pill.textContent = '🌧️ Mod: Yağmurlama Sulama (Sabah/Akşam Önerilir)';
+        } else if (mode === 'flood') {
+            document.getElementById('btnFlood').classList.add('selected');
+            pill.className = 'pill pill-rose';
+            pill.textContent = '🌊 Mod: Salma Sulama (Yüksek İsraf & Tuzlanma Riski)';
+        } else {
+            document.getElementById('btnOff').classList.add('selected');
+            pill.className = 'pill pill-amber';
+            pill.textContent = '🛑 Mod: Sulama Kapalı (Kuraklık Stresi Testi)';
+        }
+    }
+
+    function updateEnvSliders() {
+        simState.temperature = parseInt(document.getElementById('tempSlider').value, 10);
+        simState.ecLevel = parseFloat(document.getElementById('ecSlider').value);
+
+        document.getElementById('tempDisplay').textContent = `${simState.temperature} °C`;
+        const ecEl = document.getElementById('ecDisplay');
+        if (simState.ecLevel <= 0.7) {
+            ecEl.textContent = `${simState.ecLevel.toFixed(1)} mS/cm (İdeal)`;
+            ecEl.style.color = '#34d399';
+        } else if (simState.ecLevel <= 1.8) {
+            ecEl.textContent = `${simState.ecLevel.toFixed(1)} mS/cm (Orta Sert)`;
+            ecEl.style.color = '#fbbf24';
+        } else {
+            ecEl.textContent = `${simState.ecLevel.toFixed(1)} mS/cm (Yüksek Tuz/Kireç!)`;
+            ecEl.style.color = '#fda4af';
+        }
+    }
+
+    function stepPhysics() {
+        const w = simCanvas.width;
+        const groundY = simCanvas.height * 0.62;
+
+        // Sıcaklığa bağlı evapotranspirasyon (ET) kaybı
+        const evapLoss = (simState.temperature - 8) * 0.0022;
+        simState.soilMoisture -= evapLoss;
+
+        if (simState.mode === 'drip') {
+            simState.soilMoisture += 0.085;
+            if (Math.random() < 0.25) {
+                droplets.push({
+                    x: simState.nozzleX * w + (Math.random() - 0.5) * 14,
+                    y: groundY - 12,
+                    vx: 0,
+                    vy: 1.8,
+                    r: 3.5
+                });
+            }
+        } else if (simState.mode === 'sprinkler') {
+            // Sıcak öğle saatlerinde yağmurlamada buharlaşma kaybı artar
+            const efficiency = simState.temperature > 32 ? 0.08 : 0.14;
+            simState.soilMoisture += efficiency;
+            if (Math.random() < 0.45) {
+                droplets.push({
+                    x: w * 0.5 + (Math.random() - 0.5) * (w * 0.75),
+                    y: groundY - 95,
+                    vx: (Math.random() - 0.5) * 1.2,
+                    vy: 2.3,
+                    r: 3
+                });
+            }
+        } else if (simState.mode === 'flood') {
+            simState.soilMoisture += 0.28;
+            if (Math.random() < 0.65) {
+                droplets.push({
+                    x: Math.random() * w,
+                    y: groundY - 6,
+                    vx: 0,
+                    vy: 1.3,
+                    r: 4.5
+                });
+            }
+        }
+
+        simState.soilMoisture = Math.max(0, Math.min(100, simState.soilMoisture));
+
+        // Kavitasyon kontrolü (%22 altı toprak nemi)
+        simState.cavitation = simState.soilMoisture < 22;
+        document.getElementById('cavitationPill').classList.toggle('hidden', !simState.cavitation);
+
+        // Tuzlanma / Çoraklaşma kontrolü
+        simState.salinization = (simState.ecLevel > 1.8 && simState.soilMoisture > 30) || (simState.mode === 'flood' && simState.ecLevel > 1.2);
+
+        // Bitki sağlığı
+        if (simState.cavitation || simState.soilMoisture > 90 || simState.salinization) {
+            simState.plantHealth = Math.max(20, simState.plantHealth - 0.05);
+        } else {
+            simState.plantHealth = Math.min(100, simState.plantHealth + 0.04);
+        }
+
+        // Stomatal terleme buharı
+        if (!simState.cavitation && simState.soilMoisture > 25 && Math.random() < (simState.temperature / 115)) {
+            vaporClouds.push({
+                x: w * 0.5 + (Math.random() - 0.5) * 110,
+                y: groundY - 110 - Math.random() * 45,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: -0.65,
+                alpha: 0.75,
+                r: 3 + Math.random() * 3.5
+            });
+        }
+
+        // Alt göstergeleri güncelle
+        document.getElementById('statMoisture').textContent = `${Math.round(simState.soilMoisture)}%`;
+
+        const xylemEl = document.getElementById('statXylem');
+        if (simState.cavitation) {
+            xylemEl.textContent = 'Kavitasyon!';
+            xylemEl.style.color = '#fda4af';
+        } else if (simState.soilMoisture > 88) {
+            xylemEl.textContent = 'Anoksi Riski';
+            xylemEl.style.color = '#fbbf24';
+        } else {
+            xylemEl.textContent = 'Aktif İletim';
+            xylemEl.style.color = '#2dd4bf';
+        }
+
+        const transEl = document.getElementById('statTrans');
+        if (simState.cavitation) {
+            transEl.textContent = 'Stoma Kapalı';
+            transEl.style.color = '#fda4af';
+        } else if (simState.temperature > 33) {
+            transEl.textContent = 'Çok Yüksek';
+            transEl.style.color = '#fbbf24';
+        } else {
+            transEl.textContent = 'Dengeli';
+            transEl.style.color = '#34d399';
+        }
+
+        const effEl = document.getElementById('statEff');
+        if (simState.mode === 'flood') {
+            effEl.textContent = '%32 (Düşük)';
+            effEl.style.color = '#fda4af';
+        } else if (simState.mode === 'sprinkler') {
+            effEl.textContent = simState.temperature > 32 ? '%54 (Buharlaşma)' : '%72 (İyi)';
+            effEl.style.color = '#fbbf24';
+        } else {
+            effEl.textContent = '%85 (Yüksek)';
+            effEl.style.color = '#34d399';
+        }
+
+        const logEl = document.getElementById('simScienceLog');
+        if (simState.cavitation) {
+            logEl.innerHTML = `<strong style="color:#fda4af;">Kavitasyon Uyarısı:</strong> Toprak mikro kanallarındaki su boşaldığı için ksilem iletim demetlerine hava kabarcıkları girdi. Stomalar kapandı, terleme ve serinleme durdu.`;
+        } else if (simState.salinization) {
+            logEl.innerHTML = `<strong style="color:#fcd34d;">Toprak Tuzlanması &amp; Kaymak Tabakası:</strong> Yüksek EC (${simState.ecLevel} mS/cm) ve aşırı sulama yüzeyde beyaz kalsiyum/sodyum kabuğu oluşturuyor; kök ozmozu zorlaşıyor.`;
+        } else if (simState.soilMoisture > 88) {
+            logEl.innerHTML = `<strong style="color:#fbbf24;">Aşırı Sulama (Kök Boğulması):</strong> Toprak gözenekleri tamamen suyla doldu. Çeltik (Oryza sativa) dışındaki karasal bitkilerde oksijensizlik kök çürümesine yol açar.`;
+        } else {
+            logEl.innerHTML = `<strong style="color:#6ee7b7;">İdeal Toprak-Bitki-Atmosfer Devamlılığı:</strong> Kök osmozu ile alınan su, ksilem borularıyla yapraklara taşınıyor ve stomalar üzerinden terleme (transpirasyon) ile bitkiyi serinletiyor.`;
+        }
+    }
+
+    function renderSimCanvas() {
+        const w = simCanvas.width;
+        const h = simCanvas.height;
+        const groundY = h * 0.62;
+        const cx = w * 0.5;
+
+        simCtx.clearRect(0, 0, w, h);
+
+        // Gökyüzü
+        const sky = simCtx.createLinearGradient(0, 0, 0, groundY);
+        if (simState.temperature > 34) {
+            sky.addColorStop(0, '#451a03');
+            sky.addColorStop(1, '#78350f');
+        } else {
+            sky.addColorStop(0, '#082f49');
+            sky.addColorStop(1, '#0f172a');
+        }
+        simCtx.fillStyle = sky;
+        simCtx.fillRect(0, 0, w, groundY);
+
+        // Güneş
+        simCtx.beginPath();
+        simCtx.arc(w - 52, 46, 20 + (simState.temperature - 10) * 0.45, 0, Math.PI * 2);
+        simCtx.fillStyle = simState.temperature > 34 ? 'rgba(251, 146, 60, 0.85)' : 'rgba(253, 224, 71, 0.8)';
+        simCtx.fill();
+
+        // Toprak Kesiti
+        const mFactor = simState.soilMoisture / 100;
+        simCtx.fillStyle = `rgb(${Math.round(115 - mFactor * 60)}, ${Math.round(80 - mFactor * 40)}, ${Math.round(50 - mFactor * 20)})`;
+        simCtx.fillRect(0, groundY, w, h - groundY);
+
+        // Yeraltı Nem Seviyesi
+        const waterH = (h - groundY) * mFactor;
+        simCtx.fillStyle = 'rgba(14, 165, 233, 0.25)';
+        simCtx.fillRect(0, h - waterH, w, waterH);
+
+        // Salma Sulama Yüzey Suyu
+        if (simState.mode === 'flood') {
+            simCtx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+            simCtx.fillRect(0, groundY - 7, w, 7);
+        }
+
+        // Tuzlanma Beyaz Kabuk
+        if (simState.salinization) {
+            simCtx.fillStyle = 'rgba(248, 250, 252, 0.78)';
+            for (let sx = 12; sx < w; sx += 28) {
+                simCtx.fillRect(sx, groundY - 2, 18, 4);
+            }
+        }
+
+        // Kök Sistemi
+        simCtx.strokeStyle = '#d97706';
+        simCtx.lineCap = 'round';
+        const roots = [
+            { cx: cx - 18, cy: groundY + 45, ex: cx - 70, ey: groundY + 95, lw: 4 },
+            { cx: cx + 18, cy: groundY + 45, ex: cx + 70, ey: groundY + 95, lw: 4 },
+            { cx: cx - 6,  cy: groundY + 60, ex: cx - 28, ey: groundY + 125, lw: 3 },
+            { cx: cx + 6,  cy: groundY + 60, ex: cx + 28, ey: groundY + 125, lw: 3 },
+            { cx: cx - 45, cy: groundY + 75, ex: cx - 100, ey: groundY + 115, lw: 2 },
+            { cx: cx + 45, cy: groundY + 75, ex: cx + 100, ey: groundY + 115, lw: 2 }
+        ];
+        roots.forEach(r => {
+            simCtx.lineWidth = r.lw;
+            simCtx.beginPath();
+            simCtx.moveTo(cx, groundY);
+            simCtx.quadraticCurveTo(r.cx, r.cy, r.ex, r.ey);
+            simCtx.stroke();
+        });
+
+        // Bitki Gövdesi ve Ksilem Kanalı
+        const stemTop = groundY - 142;
+        simCtx.fillStyle = '#15803d';
+        simCtx.fillRect(cx - 11, stemTop, 22, 144);
+
+        simCtx.fillStyle = '#064e3b';
+        simCtx.fillRect(cx - 6, stemTop + 6, 12, 136);
+
+        // Ksilem Su Akışı veya Kavitasyon Kabarcıkları
+        if (!simState.cavitation) {
+            const speedMult = Math.max(0.25, (simState.soilMoisture / 55) * (simState.temperature / 25));
+            simCtx.fillStyle = '#38bdf8';
+            xylemMolecules.forEach(p => {
+                p.progress += p.speed * speedMult;
+                if (p.progress > 1) p.progress = 0;
+                const py = (groundY + 35) - p.progress * 170;
+                simCtx.beginPath();
+                simCtx.arc(cx + p.offset * 0.4, py, 2.8, 0, Math.PI * 2);
+                simCtx.fill();
+            });
+        } else {
+            simCtx.strokeStyle = '#fda4af';
+            simCtx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+            simCtx.lineWidth = 1.5;
+            airBubbles.forEach(b => {
+                const by = groundY - 15 - b.progress * 115;
+                simCtx.beginPath();
+                simCtx.arc(cx + b.offset * 0.4, by, b.r, 0, Math.PI * 2);
+                simCtx.fill();
+                simCtx.stroke();
+            });
+        }
+
+        // Yapraklar
+        const droop = simState.cavitation ? 0.35 : 0;
+        drawSimLeaf(cx - 8, stemTop + 34, -1, droop);
+        drawSimLeaf(cx + 8, stemTop + 34, 1, droop);
+        drawSimLeaf(cx - 6, stemTop + 74, -1, droop * 1.1);
+        drawSimLeaf(cx + 6, stemTop + 74, 1, droop * 1.1);
+
+        // Sulama Borusu / Başlığı
+        if (simState.mode === 'drip') {
+            simCtx.strokeStyle = '#1e293b';
+            simCtx.lineWidth = 6;
+            simCtx.beginPath();
+            simCtx.moveTo(0, groundY - 14);
+            simCtx.lineTo(w, groundY - 14);
+            simCtx.stroke();
+
+            const nx = simState.nozzleX * w;
+            simCtx.fillStyle = '#ef4444';
+            simCtx.fillRect(nx - 5, groundY - 18, 10, 7);
+        } else if (simState.mode === 'sprinkler') {
+            simCtx.fillStyle = '#64748b';
+            simCtx.fillRect(cx - 55, groundY - 35, 6, 35);
+            simCtx.fillStyle = '#38bdf8';
+            simCtx.fillRect(cx - 60, groundY - 40, 16, 6);
+        }
+
+        // Düşen Su Damlaları
+        droplets.forEach((d, idx) => {
+            d.x += d.vx;
+            d.y += d.vy;
+            simCtx.fillStyle = '#38bdf8';
+            simCtx.beginPath();
+            simCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            simCtx.fill();
+            if (d.y > groundY + 30) droplets.splice(idx, 1);
+        });
+
+        // Terleme Buharı
+        vaporClouds.forEach((v, idx) => {
+            v.x += v.vx;
+            v.y += v.vy;
+            v.alpha -= 0.008;
+            simCtx.fillStyle = `rgba(186, 230, 253, ${Math.max(0, v.alpha)})`;
+            simCtx.beginPath();
+            simCtx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+            simCtx.fill();
+            if (v.alpha <= 0) vaporClouds.splice(idx, 1);
+        });
+
+        // Teknik Etiketler
+        simCtx.font = '600 11px sans-serif';
+        simCtx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+        simCtx.fillText('Stomatal Terleme (Atmosfer)', cx - 72, stemTop - 12);
+        simCtx.fillText('Ksilem İletim Demeti', cx + 16, groundY - 55);
+        simCtx.fillText('Kök Osmozu (Toprak Çözeltisi)', cx - 78, groundY + 136);
+    }
+
+    function drawSimLeaf(x, y, dir, droop) {
+        simCtx.save();
+        simCtx.translate(x, y);
+        simCtx.rotate(dir * (-0.35 + droop));
+
+        simCtx.fillStyle = simState.plantHealth > 60 ? '#22c55e' : '#84cc16';
+        simCtx.beginPath();
+        simCtx.ellipse(dir * 38, 0, 40, 14, 0, 0, Math.PI * 2);
+        simCtx.fill();
+
+        if (simState.salinization || simState.ecLevel > 2.0) {
+            simCtx.fillStyle = '#92400e';
+            simCtx.beginPath();
+            simCtx.arc(dir * 70, 0, 8, 0, Math.PI * 2);
+            simCtx.fill();
+        }
+
+        simCtx.strokeStyle = '#14532d';
+        simCtx.lineWidth = 1.5;
+        simCtx.beginPath();
+        simCtx.moveTo(0, 0);
+        simCtx.lineTo(dir * 68, 0);
+        simCtx.stroke();
+        simCtx.restore();
+    }
+
+    function simLoop() {
+        stepPhysics();
+        renderSimCanvas();
+        requestAnimationFrame(simLoop);
+    }
+
+    /* ==========================================================================
+       3. MODÜL 2: SU KORUYUCUSU STRATEJİ OYUNU (10 SENARYO)
+       ========================================================================== */
+    const gameScenarios = [
+        {
+            cat: "1. Tarımsal Sulama Teknolojileri",
+            emoji: "💧",
+            title: "İç Anadolu'da Kuraklık ve Sulama Seçimi",
+            desc: "Türkiye genelinde yıllık yağış 646 mm'den 564 mm'ye geriledi ve İç Anadolu'da çölleşme riski çok yüksek. Salma sulama (%75-82 yaygın) yerine hangi sisteme geçilirse su kaybı %30-%80 azalır ve toprak tuzlanması önlenir?",
+            options: [
+                { text: "Düşük basınçlı Damla Sulama Sistemi", ok: true, w: 10, e: 10, pts: 150, fb: "Mükemmel! Damla sulama suyu doğrudan kök bölgesine düşük basınçla verir; su kayıplarını %30-%80 azaltır ve yüzeyde kaymak tabakası/tuzlanma oluşumunu engeller." },
+                { text: "Öğle sıcağında Yağmurlama Sulama", ok: false, w: -15, e: -5, pts: 0, fb: "Yanlış zamanlama! Yağmurlama sulama buharlaşma kayıplarını önlemek için sabah erken veya akşam saatlerinde uygulanmalıdır." },
+                { text: "Sifonlarla Salma/Tava Sulamaya devam etmek", ok: false, w: -25, e: -15, pts: 0, fb: "Büyük su israfı! Kontrolsüz salma sulama taban suyunu yükselterek toprağın çoraklaşmasına yol açar." },
+                { text: "Yalnızca kişisel tecrübeye göre rastgele sulama", ok: false, w: -15, e: -10, pts: 0, fb: "Rapora göre çiftçilerin %49,1'i yalnızca tecrübeye dayanıyor; ancak bilimsel nem ölçümü (tansiyometre) olmadan su stresi kaçınılmazdır." }
+            ]
+        },
+        {
+            cat: "2. Bitki Fizyolojisi & Su İlişkileri",
+            emoji: "🌿",
+            title: "Ksilem İletim Demetlerinde Kavitasyon Tehlikesi",
+            desc: "Aşırı sıcak bir günde toprak mikro kanallarındaki su boşaldı ve bitkinin iletim demetlerine (ksilem) hava kabarcıkları doldu (kavitasyon). Bitki stomalarını kapatıyor. Bunun temel fizyolojik sonucu nedir?",
+            options: [
+                { text: "Su alım kapasitesi düşer, terleme ve serinleme durur", ok: true, w: 0, e: 10, pts: 150, fb: "Doğru tespit! Kavitasyon kanal verimini düşürür. Stomalar kapanınca terleme (transpirasyon) durur, bitki serinleyemez ve köklerden yukarı emme kuvveti kesilir." },
+                { text: "Bitki yaprak uçlarından sıvı halde gutasyon artırır", ok: false, w: -5, e: -10, pts: 0, fb: "Hatalı! Gutasyon (damlama), toprakta suyun bol ve kök basıncının yüksek olduğu nemli koşullarda görülür." },
+                { text: "Kök osmozu tersine döner ve toprağa su pompalar", ok: false, w: -10, e: -10, pts: 0, fb: "Bilimsel olarak yanlış. Su, kök osmozu ile topraktan alınıp ksilem ile yapraklara taşınır." },
+                { text: "Kütikula tabakası tamamen eriyerek yok olur", ok: false, w: -5, e: -10, pts: 0, fb: "Yanlış! Kütikula tabakasının bulunmaması karasal bitkilerin değil, su bitkilerinin (hidrofitlerin) özelliğidir." }
+            ]
+        },
+        {
+            cat: "3. İç Mekan Bitkileri & Su Kalitesi",
+            emoji: "🪴",
+            title: "Calathea ve Orkide Yapraklarında Kahverengi Yanıklar",
+            desc: "Hassas iç mekan bitkilerinin yaprak uçlarında keskin sınırlı kahverengi, kuru yanıklar oluştu. Rapordaki teşhis tablosuna göre bu durumun nedeni ve ilk çözümü nedir?",
+            options: [
+                { text: "Klor/Florür birikimi → Suyu 24 saat dinlendir veya yağmur suyu kullan", ok: true, w: 5, e: 15, pts: 150, fb: "Harika teşhis! Şebeke suyundaki klor ve florür uç yanıklarına yol açar. Suyu geniş ağızlı kapta 24 saat dinlendirmek kloru uçurur." },
+                { text: "Su yumuşatma cihazından geçen su ile sulamak", ok: false, w: -10, e: -20, pts: 0, fb: "Kritik hata! Su yumuşatma cihazları suya yüksek Sodyum (Na⁺) verir; bu da sulamadan hemen sonra genel kararma ve hızlı yaprak dökümüne yol açar." },
+                { text: "Bol kireçli sert musluk suyu kullanmak", ok: false, w: -10, e: -15, pts: 0, fb: "Yanlış! Kalsiyum ve magnezyum pH'ı yükselterek Demir/Manganez alımını engeller (kloroz) ve toprakta beyaz kabuk oluşturur." },
+                { text: "Yapraklara tuzlu su püskürtmek", ok: false, w: -5, e: -15, pts: 0, fb: "Tuzlu su ozmotik basıncı bozarak bitki dokularını kurutur." }
+            ]
+        },
+        {
+            cat: "4. Topraksız Tarım (Hidroponik)",
+            emoji: "🧪",
+            title: "10 Dekarlık Modern Sera Su Kalite Standartları",
+            desc: "10 dekarlık topraksız tarım tesisinde günlük 90-120 m³ su kullanılıyor. Benoit (1992) standartlarına göre ham suyun ideal pH ve maksimum EC (Elektrik İletkenliği) değeri ne olmalıdır?",
+            options: [
+                { text: "pH: 5,0 - 7,0 arası | Maksimum EC: 0,5 mS/cm", ok: true, w: 5, e: 10, pts: 150, fb: "Tam isabet! Topraksız tarımda iyon dengesi için pH 5,0-7,0 aralığında, ham suyun EC değeri ise en fazla 0,5 mS/cm (Na⁺ ≤ 11,5 ppm, Cl⁻ ≤ 35,5 ppm) olmalıdır." },
+                { text: "pH: 8,5 - 9,5 arası | Maksimum EC: 4,5 mS/cm", ok: false, w: -10, e: -15, pts: 0, fb: "Çok yüksek tuzluluk! Bu değerlerde iyon toksisitesi oluşur ve bitkiler ölür." },
+                { text: "pH: 3,0 (Asidik) | Maksimum EC: 2,0 mS/cm", ok: false, w: -10, e: -15, pts: 0, fb: "Aşırı asidik su kök yapısını yakar." },
+                { text: "Doğrudan arıtılmamış deniz suyu kullanmak", ok: false, w: -15, e: -20, pts: 0, fb: "Deniz suyu yüksek sodyum ve klorür içerdiği için tarımsal bitkileri anında öldürür." }
+            ]
+        },
+        {
+            cat: "5. Ekolojik Mücadele & Hidrofitler",
+            emoji: "🐟",
+            title: "Sulama Göletini Tıkayan İstilacı Su Bitkileri",
+            desc: "Sulama kanalında serbest yüzen Lemna (su mercimeği) ve suya batık Potamogeton bitkileri su akışını tıkıyor. Su kirliliği yaratmadan en ekonomik biyolojik mücadele yöntemi hangisidir?",
+            options: [
+                { text: "Herbivor Ot Sazanı (Ctenopharyngodon idella) salımı", ok: true, w: 10, e: 15, pts: 150, fb: "Harika ekolojik çözüm! Ot sazanı Lemna ve Potamogeton gibi istilacı su yabancı otlarını tüketerek kimyasal kirlilik yaratmadan biyolojik kontrol sağlar." },
+                { text: "Gölete yoğun kimyasal herbisit (ot ilacı) dökmek", ok: false, w: -15, e: -25, pts: 0, fb: "Ekosistem felaketi! Kimyasal pestisitler suya karışarak organik kirlilik yaratır ve su canlılarını öldürür." },
+                { text: "Gölete azotlu ve fosforlu gübre eklemek", ok: false, w: -10, e: -20, pts: 0, fb: "Azot ve fosfor girişi ötrofikasyona yol açarak istilacı bitkilerin daha da çoğalmasına neden olur!" },
+                { text: "Göletin suyunu boşaltıp tabanı betonlamak", ok: false, w: -30, e: -20, pts: 0, fb: "Büyük su kaybına ve sulak alan ekosisteminin yok olmasına yol açar." }
+            ]
+        },
+        {
+            cat: "6. Atıksu Arıtma Teknolojileri",
+            emoji: "🏭",
+            title: "Modern Atıksu Arıtma Tesisi İşletme Sırası",
+            desc: "Kentsel ve endüstriyel atıksuların doğaya zarar vermeden deşarjı veya tarımda yeniden kullanımı için 3 temel arıtma aşaması hangi sırayla çalıştırılmalıdır?",
+            options: [
+                { text: "1. Fiziksel Arıtma → 2. Kimyasal Arıtma → 3. Biyolojik Arıtma", ok: true, w: 15, e: 15, pts: 150, fb: "Kusursuz mühendislik! Önce ızgara ve kum tutucularla kaba katılar alınır (Fiziksel), sonra koagülasyon/flokülasyon uygulanır (Kimyasal), en son bakterilerle organik maddeler ayrıştırılır (Biyolojik)." },
+                { text: "1. Biyolojik Arıtma → 2. Fiziksel Arıtma → 3. Kimyasal Arıtma", ok: false, w: -10, e: -15, pts: 0, fb: "Yanlış sıra! Kaba katılar ve kimyasallar ayrıştırılmadan biyolojik havuza verilirse bakteriler ölür." },
+                { text: "Sadece fiziksel ızgaradan geçirip nehre vermek", ok: false, w: -10, e: -15, pts: 0, fb: "Yetersiz arıtım! Çözünmüş organik maddeler nehirdeki oksijeni tüketir." },
+                { text: "Atıksuyu arıtmadan yeraltı kuyularına basmak", ok: false, w: -25, e: -25, pts: 0, fb: "Mevzuata aykırıdır ve temiz yeraltı su rezervlerini zehirler." }
+            ]
+        },
+        {
+            cat: "7. İklim Değişikliği & Atmosferik Kirlilik",
+            emoji: "🌧️",
+            title: "Baca Gazı Emisyonları ve Asit Yağmurları",
+            desc: "Fosil yakıt yakan tesisten çıkan kükürtdioksit (SO₂) ve azot oksitler (NOₓ) su buharıyla birleşerek asit yağmurlarına dönüşüyor. Bunu kaynağında önlemek için hangi teknoloji kullanılmalıdır?",
+            options: [
+                { text: "Baca gazı Absorpsiyon (Islak Yıkama) sistemi kurmak", ok: true, w: 5, e: 15, pts: 150, fb: "Doğru! Absorpsiyon (Islak Yıkama) tekniğinde kirletici gaz akımı zıt yönde akan sıvı çözücü içerisinden geçirilerek SO₂ ve NOₓ tutulur; toprak pH'ının düşmesi önlenir." },
+                { text: "Atmosfere CFC (Kloroflorokarbon) gazı salmak", ok: false, w: -5, e: -20, pts: 0, fb: "Çok tehlikeli! CFC ve HCFC gazları zararlı UV ışınlarını süzen Stratosferik Ozon tabakasını incelten kirleticilerdir." },
+                { text: "Baca boyunu uzatarak gazları bulutlara göndermek", ok: false, w: -5, e: -15, pts: 0, fb: "Çözüm değil! Gazlar taşınarak daha geniş havzalarda orman yanmalarına ve su kirliliğine yol açar." },
+                { text: "Asit yağmuru yağan toprağa tuz dökmek", ok: false, w: -10, e: -15, pts: 0, fb: "Tuz eklemek toprağı tamamen çoraklaştırır." }
+            ]
+        },
+        {
+            cat: "8. Özel Kültür Tarımı",
+            emoji: "🌾",
+            title: "Çeltik (Oryza sativa) Tarımında Sıcaklık ve Su",
+            desc: "Tahıllar arasında suda çimlenebilen ve oksijensizliğe (anoksi) dayanıklı tek bitki olan Çeltik tarımında yüksek tane verimi için kritik şart nedir?",
+            options: [
+                { text: "5-50 cm su tavası ve fide gelişiminde 25-30 °C sıcaklık", ok: true, w: 0, e: 10, pts: 150, fb: "Bilimsel olarak tam doğru! Çeltik çimlenmesi için min. 12 °C su sıcaklığı, en iyi gelişim için 25-30 °C sıcaklık gerekir. Salkım dönemindeki düşük sıcaklık verimi düşürür." },
+                { text: "5 °C soğuk kaynak suyu ile sürekli 100 cm derin su", ok: false, w: -15, e: -10, pts: 0, fb: "12 °C altındaki su sıcaklığında çeltik tohumları çimlenemez." },
+                { text: "Salkım döneminde suyu tamamen kesip toprağı çatlatmak", ok: false, w: -5, e: -15, pts: 0, fb: "Salkım teşekkülü döneminde su stresi verimi ciddi oranda düşürür." },
+                { text: "3500 metre rakımlı dağ zirvelerine ekim yapmak", ok: false, w: -5, e: -10, pts: 0, fb: "Çeltik 45° Kuzey - 35° Güney enlemleri arasında en fazla 2500 m yüksekliğe kadar yetişebilir." }
+            ]
+        },
+        {
+            cat: "9. Hassas Bitki Fizyolojisi",
+            emoji: "🪴",
+            title: "Etçil Bitkiler (Venüs Kapanı) ve Kloraminli Su",
+            desc: "Laboratuvar ortamındaki Venüs Kapanı ve Sarracenia gibi etçil bitkiler çeşme suyundaki minerallere tolerans göstermez. Şebeke suyunda Kloramin varsa ne yapılmalıdır?",
+            options: [
+                { text: "Yalnızca saf/damıtılmış su veya temiz yağmur suyu kullanmak", ok: true, w: 5, e: 10, pts: 150, fb: "Mükemmel! Kloramin suyu dinlendirmekle uçmaz; ayrıca etçil bitkiler mineral içermeyen saf su veya yağmur suyu ile sulanmalıdır." },
+                { text: "Kloraminli musluk suyunu 1 saat bekletip vermek", ok: false, w: -5, e: -15, pts: 0, fb: "Kloramin dinlendirmeyle uçmaz ve musluk suyundaki mineraller etçil bitkileri öldürür." },
+                { text: "Mineral zenginliği için maden suyu kullanmak", ok: false, w: -5, e: -15, pts: 0, fb: "Maden suyundaki kalsiyum ve bikarbonat kökleri yakar." },
+                { text: "Deterjanlı gri su ile sulamak", ok: false, w: -5, e: -20, pts: 0, fb: "Deterjanlar hücre zarlarını parçalayarak ölüme yol açar." }
+            ]
+        },
+        {
+            cat: "10. Arazi Toplulaştırma & Mevzuat",
+            emoji: "🗺️",
+            title: "Parçalı Tarım Arazileri ve Havza Yönetimi",
+            desc: "Miras yoluyla çok küçük parçalara bölünmüş arazilerde modern kapalı sulama şebekeleri kurulamıyor. DSİ ve Bakanlık koordinasyonunda uygulanacak en kalıcı yapısal çözüm nedir?",
+            options: [
+                { text: "Arazi Toplulaştırması yaparak modern sulama ağı kurmak", ok: true, w: 15, e: 15, pts: 150, fb: "Tebrikler! Arazi toplulaştırması ile dağınık parseller mülkiyet hakları korunarak birleştirilir, her parsele yol ve modern sulama ağı ulaştırılarak havza verimliliği sağlanır." },
+                { text: "Her parsele ruhsatsız yeraltı suyu kuyusu açmak", ok: false, w: -30, e: -20, pts: 0, fb: "DSİ Yeraltı Suyu Ölçüm Sistemleri Yönetmeliğine aykırıdır; akiferlerin kurumasına yol açar." },
+                { text: "Sulak alanları kurutup tarım arazisine çevirmek", ok: false, w: -25, e: -30, pts: 0, fb: "Sulak Alanların Korunması Yönetmeliğine aykırıdır ve bölgesel kuraklığı artırır." },
+                { text: "Toprağı bitki örtüsüz bırakıp rüzgar erozyonuna açmak", ok: false, w: -10, e: -20, pts: 0, fb: "Verimli üst toprak katmanı kaybolur ve çölleşme hızlanır." }
+            ]
+        }
+    ];
+
+    let gIdx = 0, gScore = 0, gWater = 80, gEco = 80, gLocked = false;
+
+    function startGame() {
+        gIdx = 0; gScore = 0; gWater = 80; gEco = 80; gLocked = false;
+        document.getElementById('gameStartView').classList.add('hidden');
+        document.getElementById('gameEndView').classList.add('hidden');
+        document.getElementById('gameActiveView').classList.remove('hidden');
+        updateGameHud();
+        renderQuestion();
+    }
+
+    function updateGameHud() {
+        gWater = Math.max(0, Math.min(100, gWater));
+        gEco = Math.max(0, Math.min(100, gEco));
+
+        document.getElementById('hudWaterText').textContent = `${gWater}%`;
+        const wBar = document.getElementById('hudWaterBar');
+        wBar.style.width = `${gWater}%`;
+        wBar.style.background = gWater < 35 ? '#f43f5e' : '#38bdf8';
+
+        document.getElementById('hudEcoText').textContent = `${gEco}%`;
+        const eBar = document.getElementById('hudEcoBar');
+        eBar.style.width = `${gEco}%`;
+        eBar.style.background = gEco < 35 ? '#f43f5e' : '#10b981';
+
+        document.getElementById('hudStep').textContent = `${gIdx + 1} / ${gameScenarios.length}`;
+        document.getElementById('hudScore').textContent = gScore;
+    }
+
+    function renderQuestion() {
+        gLocked = false;
+        const q = gameScenarios[gIdx];
+        document.getElementById('gameCategoryPill').textContent = q.cat;
+        document.getElementById('gameEmoji').textContent = q.emoji;
+        document.getElementById('gameTitle').textContent = q.title;
+        document.getElementById('gameDesc').textContent = q.desc;
+
+        const fb = document.getElementById('gameFeedback');
+        fb.classList.remove('show', 'success', 'error');
+
+        const optBox = document.getElementById('gameOptions');
+        optBox.innerHTML = '';
+
+        const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+        const letters = ['A', 'B', 'C', 'D'];
+
+        shuffled.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt.text}</span>`;
+            btn.onclick = () => checkAnswer(opt, btn);
+            optBox.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(opt, btn) {
+        if (gLocked) return;
+        gLocked = true;
+
+        document.querySelectorAll('#gameOptions .option-btn').forEach(b => b.disabled = true);
+
+        gWater += opt.w;
+        gEco += opt.e;
+        gScore += opt.pts;
+        updateGameHud();
+
+        const fb = document.getElementById('gameFeedback');
+        fb.classList.add('show', opt.ok ? 'success' : 'error');
+        btn.classList.add(opt.ok ? 'correct' : 'wrong');
+
+        document.getElementById('fbTitle').textContent = opt.ok ? `✅ Doğru Karar! (+${opt.pts} Bilim Puanı)` : '⚠️ Olumsuz Çevresel Etki!';
+        document.getElementById('fbDesc').textContent = opt.fb;
+        document.getElementById('gameNextBtn').textContent = gIdx === gameScenarios.length - 1 ? 'Sonuçları Görüntüle 🏁' : 'Sonraki Senaryo ➔';
+    }
+
+    function nextQuestion() {
+        if (gIdx < gameScenarios.length - 1) {
+            gIdx++;
+            updateGameHud();
+            renderQuestion();
+        } else {
+            document.getElementById('gameActiveView').classList.add('hidden');
+            document.getElementById('gameEndView').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = gScore;
+            document.getElementById('finalWater').textContent = `${gWater}%`;
+            document.getElementById('finalEco').textContent = `${gEco}%`;
+
+            if (gScore >= 1200 && gWater >= 70 && gEco >= 70) {
+                document.getElementById('endEmoji').textContent = '🏆';
+                document.getElementById('endTitle').textContent = 'Efsanevi Su Elçisi ve Ziraat Uzmanı!';
+                document.getElementById('endSummary').textContent = 'Harika bir havza ve tarım yönetimi sergilediniz! Hem su rezervlerini hem de ekosistemi kuraklık ve kirlilikten korudunuz.';
+            } else if (gScore >= 750) {
+                document.getElementById('endEmoji').textContent = '🎖️';
+                document.getElementById('endTitle').textContent = 'Bilinçli Su Koruyucusu!';
+                document.getElementById('endSummary').textContent = 'Sürdürülebilir su yönetimi konusunda güçlü kararlar aldınız. Birkaç kritik noktada daha tasarruflu davranarak zirveye çıkabilirsiniz.';
+            } else {
+                document.getElementById('endEmoji').textContent = '🏜️';
+                document.getElementById('endTitle').textContent = 'Su Stresi ve Kuraklık Uyarısı!';
+                document.getElementById('endSummary').textContent = 'Yanlış sulama ve kirlilik kararları su rezervlerini ciddi oranda azalttı. Rapor özetini inceleyip tekrar deneyerek ekosistemi kurtarabilirsiniz.';
+            }
+        }
+    }
+
+    /* ==========================================================================
+       4. MODÜL 3: ARITMA TESİSİ VE BİTKİ DOKTORU ETKİLEŞİMLERİ
+       ========================================================================== */
+    function selectTreatmentStage(stage) {
+        const box = document.getElementById('treatmentDetailBox');
+        const s1 = document.getElementById('svgStage1').querySelector('rect');
+        const s2 = document.getElementById('svgStage2').querySelector('rect');
+        const s3 = document.getElementById('svgStage3').querySelector('rect');
+
+        [s1, s2, s3].forEach(el => { el.setAttribute('stroke', '#64748b'); el.setAttribute('stroke-width', '2'); });
+
+        if (stage === 1) {
+            s1.setAttribute('stroke', '#38bdf8'); s1.setAttribute('stroke-width', '3');
+            box.innerHTML = '<strong>1. Fiziksel Arıtma:</strong> Suda çözünmeyen kaba maddelerin ve askıdaki katıların ızgaralar, elekler, kum tutucular, yüzdürme ve çöktürme havuzlarıyla sudan ayrılmasıdır.';
+        } else if (stage === 2) {
+            s2.setAttribute('stroke', '#c084fc'); s2.setAttribute('stroke-width', '3');
+            box.innerHTML = '<strong>2. Kimyasal Arıtma:</strong> Çözünmüş veya askıda kalan maddelerin nötralizasyon, koagülasyon (çöktürücü kimyasal ilavesi) ve flokülasyon (yumaklaştırma) adımlarıyla çöktürülerek çamur halinde ayrılmasıdır.';
+        } else {
+            s3.setAttribute('stroke', '#34d399'); s3.setAttribute('stroke-width', '3');
+            box.innerHTML = '<strong>3. Biyolojik Arıtma:</strong> Atıksudaki organik maddelerin aktif çamur, biyofilm, stabilizasyon havuzları ve damlatmalı filtreler vasıtasıyla bakteriyel faaliyetlerle ayrıştırılmasıdır. Bakteriyel canlılık için pH, sıcaklık ve çözünmüş oksijen kontrolü şarttır.';
+        }
+    }
+
+    const plantDiagData = [
+        {
+            cause: "Kimyasal Neden: Florür veya Klor Birikimi",
+            heading: "Teşhis: Şebeke Suyu Klor / Florür Toksisitesi",
+            solution: "<strong>Uygulanacak İlk Çözüm:</strong> Suyu geniş ağızlı açık kapta 24 saat dinlendirin (klorun uçması için) veya yağmur/filtre suyuna geçin."
+        },
+        {
+            cause: "Kimyasal Neden: Kalsiyum ve Magnezyum Tuzu (Sert Su)",
+            heading: "Teşhis: Toprak Yüzeyinde Kireç ve Tuz Birikimi",
+            solution: "<strong>Uygulanacak İlk Çözüm:</strong> Saksı hacminin 2-3 katı temiz su ile toprağı lavaboda ayda bir yıkayarak (tuz yıkaması / leaching) birikmiş tuzları uzaklaştırın."
+        },
+        {
+            cause: "Kimyasal Neden: Yüksek Kireç Nedeniyle Demir/Manganez Eksikliği",
+            heading: "Teşhis: Yüksek pH Kaynaklı Kloroz (Damar Arası Sararma)",
+            solution: "<strong>Uygulanacak İlk Çözüm:</strong> Yüksek kireç suyun pH'ını yükselterek bitkinin Demir ve Manganez alımını engeller. Suyu yumuşatın, asidik karakterli gübre kullanın veya yağmur suyu verin."
+        },
+        {
+            cause: "Kimyasal Neden: Su Yumuşatma Cihazı Suyu (Yüksek Sodyum Na⁺)",
+            heading: "Teşhis: Akut Sodyum Toksisitesi ve Kök Yanması",
+            solution: "<strong>Uygulanacak İlk Çözüm:</strong> İyon değiştirici su yumuşatma cihazları suya yüksek Sodyum (Na⁺) verir. Bitkiler için yumuşatılmış su hattını derhal kesin; arıtılmamış ham su veya yağmur suyu kullanın."
+        }
+    ];
+
+    function diagnosePlant(idx, cardEl) {
+        document.querySelectorAll('.plant-diag-card').forEach(c => c.classList.remove('active'));
+        cardEl.classList.add('active');
+
+        const d = plantDiagData[idx];
+        document.getElementById('diagCauseBadge').textContent = d.cause;
+        document.getElementById('diagHeading').textContent = d.heading;
+        document.getElementById('diagSolution').innerHTML = d.solution;
+    }
+
+    /* ==========================================================================
+       5. MODÜL 4: TARIMSAL VERİM TAHMİN MATEMATİKSEL MODELİ
+       ========================================================================== */
+    function calculateYieldModel() {
+        const etRatio = parseInt(document.getElementById('etRatioSlider').value, 10) / 100;
+        const be = parseFloat(document.getElementById('beSlider').value);
+
+        document.getElementById('etRatioDisplay').textContent = `%${Math.round(etRatio * 100)}`;
+        document.getElementById('beDisplay').textContent = `${be.toFixed(2)}`;
+
+        // Formül: Ya / Ym = (1 - be) + be * (ETs / ETm)
+        const yieldRatio = Math.max(0, (1 - be) + be * etRatio);
+        const yieldPercent = (yieldRatio * 100).toFixed(1);
+        const lossPercent = Math.max(0, 100 - yieldPercent).toFixed(1);
+
+        document.getElementById('yieldRatioResult').textContent = `%${yieldPercent}`;
+        document.getElementById('yieldLossResult').textContent = `%${lossPercent}`;
+    }
+
+    /* ==========================================================================
+       6. SAYFA BAŞLATMA
+       ========================================================================== */
+    window.onload = function() {
+        resizeSimCanvas();
+        initSimParticles();
+        setSimMode('drip');
+        updateEnvSliders();
+        calculateYieldModel();
+        simLoop();
+    };
+</script>
+
+</body>
+</html>
